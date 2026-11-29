@@ -265,6 +265,11 @@ sock_resolve(const char * addr)
 
 	/* If the address doesn't start with '[', it's a host name. */
 	if (s[0] != '[') {
+		if (PARSENUM_EX(&p, ports, 1, 65535, 10, 0)) {
+			warn0("Invalid port number: %s", ports);
+			goto err1;
+		}
+
 		res = sock_resolve_host(s, ports);
 		goto done1;
 	}
