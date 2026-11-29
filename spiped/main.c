@@ -26,7 +26,7 @@ usage(void)
 	fprintf(stderr,
 	    "usage: spiped {-e | -d} -s <source socket> "
 	    "-t <target socket> -k <key file>\n"
-	    "    [-b <bind address> [-DFj] [-f | -g] "
+	    "    [-b <bind address>] [-DFj] [-f | -g] "
 	    "[-n <max # connections>]\n"
 	    "    [-o <connection timeout>] [-p <pidfile>] [-r <rtime> | -R] "
 	    "[--syslog]\n"
