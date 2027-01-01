@@ -1,10 +1,13 @@
 #include <sys/time.h>
 
+#include <errno.h>
+#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "monoclock.h"
 #include "timerqueue.h"
+#include "warnp.h"
 
 #include "events.h"
 #include "events_internal.h"
@@ -97,13 +100,21 @@ err0:
 /**
  * events_timer_register_double(func, cookie, timeo):
  * As events_timer_register(), but ${timeo} is a double-precision
- * floating-point value specifying a number of seconds.
+ * floating-point value specifying a number of seconds.  The value must be
+ * finite, non-negative, and no larger than EVENTS_TIMER_MAX.
  */
 void *
 events_timer_register_double(int (* func)(void *), void * cookie,
     double timeo)
 {
 	struct timeval tv;
+
+	/* Reject timeouts which cannot be represented as a struct timeval. */
+	if (!isfinite(timeo) || (timeo < 0.0) || (timeo > EVENTS_TIMER_MAX)) {
+		warn0("Invalid timer duration: %g", timeo);
+		errno = EINVAL;
+		return (NULL);
+	}
 
 	/* Convert timeo to a struct timeval. */
 	tv.tv_sec = (time_t)timeo;

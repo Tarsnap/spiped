@@ -55,10 +55,18 @@ void events_network_selectstats(double *, double *, double *, double *);
  */
 void * events_timer_register(int (*)(void *), void *, const struct timeval *);
 
+/*
+ * Maximum number of seconds which can be passed to
+ * events_timer_register_double(): about 31 years.  Values which are
+ * non-finite, negative, or larger than this are rejected.
+ */
+#define EVENTS_TIMER_MAX	1e9
+
 /**
  * events_timer_register_double(func, cookie, timeo):
  * As events_timer_register(), but ${timeo} is a double-precision
- * floating-point value specifying a number of seconds.
+ * floating-point value specifying a number of seconds.  The value must be
+ * finite, non-negative, and no larger than EVENTS_TIMER_MAX.
  */
 void * events_timer_register_double(int (*)(void *), void *, double);
 

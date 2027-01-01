@@ -184,7 +184,7 @@ main(int argc, char * argv[])
 			if (opt_o_set)
 				usage();
 			opt_o_set = 1;
-			if (PARSENUM(&opt_o, optarg, 0, INFINITY))
+			if (PARSENUM(&opt_o, optarg, 0, EVENTS_TIMER_MAX))
 				OPT_EPARSE(ch, optarg);
 			break;
 		GETOPT_OPTARG("-t"):

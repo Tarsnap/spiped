@@ -141,7 +141,8 @@ Defaults to 100 connections.
 .B \-o <connection timeout>
 Timeout, in seconds, after which an attempt to connect to the target
 or a protocol handshake will be aborted (and the connection dropped)
-if not completed.  Defaults to 5s.
+if not completed.  Defaults to 5s.  The timeout must be finite, non-negative,
+and at most 1000000000 seconds (about 31 years).
 .TP
 .B \-p <pidfile>
 File to which
