@@ -154,7 +154,7 @@ pl_freebsd_pthread_getaddrinfo(void)
 		fprintf(stderr, "pthread_join: %s", strerror(rc));
 }
 
-#define MEMLEAKTEST(x) { #x, x }
+#define MEMLEAKTEST(x) { #x, (x) }
 static const struct memleaktest {
 	const char * const name;
 	void (* const volatile func)(void);
