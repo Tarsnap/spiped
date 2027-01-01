@@ -154,7 +154,7 @@ pl_freebsd_pthread_getaddrinfo(void)
 		fprintf(stderr, "pthread_join: %s", strerror(rc));
 }
 
-#define MEMLEAKTEST(x) { #x, x }
+#define MEMLEAKTEST(x) { #x, (x) }
 static const struct memleaktest {
 	const char * const name;
 	void (* const volatile func)(void);
@@ -184,6 +184,10 @@ main(int argc, char * argv[])
 		}
 
 		/* We didn't find the desired function name. */
+		fprintf(stderr, "Unknown test: %s\n", argv[1]);
+		goto err0;
+	} else if (argc > 2) {
+		fprintf(stderr, "usage: %s [testname]\n", argv[0]);
 		goto err0;
 	} else {
 		/* Print test names. */
